@@ -23,6 +23,7 @@ jobs:
 
   - job: "TerraformValidate"
     displayName: "Terraform Validate"
+    dependsOn: TerraformInstall
     steps:
     - task: TerraformInstaller@1
       inputs:
@@ -46,6 +47,7 @@ jobs:
 
   - job: "ScanningTool"
     displayName: "Time to Scan"
+    dependsOn: TerraformValidate
     steps:
     - script: |
         curl -s https://raw.githubusercontent.com/terraform-linters/tflint/master/install_linux.sh | bash
