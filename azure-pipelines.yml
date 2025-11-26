@@ -5,20 +5,21 @@ pool:
   vmImage: ubuntu-latest
 
 jobs:
-  - job: "Infra-Todo"
-    displayName: "Infra-Todo"
+  - job: "InfraTodo"
+    displayName: "Infra Todo"
+
     steps: 
     - task: TerraformInstaller@1
       inputs:
        terraformVersion: 'latest'
     
-    steps:
     - task: TerraformTask@5
       inputs:
         provider: 'azurerm'
         command: 'init'
-        workingDirectory: '$(System.DefaultWorkingDirectory)/https://dev.azure.com/YuktiMind-ITSolution/MicroServices/_git/Infra-Todo?path=/environment/dev/main.tf'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/environment/dev'
         backendServiceArm: 'Naya connection-MicroServices'
+        backendAzureRmResourceGroupName: 'Rgmicro'
         backendAzureRmStorageAccountName: 'stgmicro'
         backendAzureRmContainerName: 'contmicro'
-        backendAzureRmKey: 'keymicro,tfstate'
+        backendAzureRmKey: 'keymicro'
