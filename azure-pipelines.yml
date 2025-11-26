@@ -4,14 +4,12 @@ trigger:
 pool: MicroAgent
 
 jobs:
-  - job: "InfraTodo"
-    displayName: "Infra Todo"
-
+  - job: "TerraformInstall"
+    displayName: "Terraform Install"
     steps: 
     - task: TerraformInstaller@1
       inputs:
-       terraformVersion: 'latest'
-    
+       terraformVersion: 'latest'    
     - task: TerraformTask@5
       inputs:
         provider: 'azurerm'
@@ -22,3 +20,40 @@ jobs:
         backendAzureRmStorageAccountName: 'stgmicro'
         backendAzureRmContainerName: 'contmicro'
         backendAzureRmKey: 'keymicro'
+
+  - job: "TerraformValidate"
+    displayName: "Terraform Validate"
+    steps:
+    - task: TerraformInstaller@1
+      inputs:
+       terraformVersion: 'latest'    
+    - task: TerraformTask@5
+      inputs:
+        provider: 'azurerm'
+        command: 'validate'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/environment/dev'
+
+  - job: "ScanningTool"
+    displayName: "Time to Scan"
+    steps:
+    - script: |
+        curl -s https://raw.githubusercontent.com/terraform-linters/tflint/master/install_linux.sh | bash
+        tflint --version
+        tflint
+      displayName: "TFLint"
+
+    - script: |
+        curl -s https://raw.githubusercontent.com/aquasecurity/tfsec/master/scripts/install_linux.sh | bash
+        tfsec .
+      displayName: "TFSec Scan"
+
+    - script: |
+        pip install checkov
+        checkov -d .
+      displayName: "Checkov Scan"
+
+    - script: |
+        pip install truffleHog
+        trufflehog filesystem .
+      displayName: "TruffleHog Scan"
+
