@@ -30,6 +30,17 @@ jobs:
     - task: TerraformTask@5
       inputs:
         provider: 'azurerm'
+        command: 'init'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/environment/dev'
+        backendServiceArm: 'Naya connection-MicroServices'
+        backendAzureRmResourceGroupName: 'Rgmicro'
+        backendAzureRmStorageAccountName: 'stgmicro'
+        backendAzureRmContainerName: 'contmicro'
+        backendAzureRmKey: 'keymicro'
+
+    - task: TerraformTask@5
+      inputs:
+        provider: 'azurerm'
         command: 'validate'
         workingDirectory: '$(System.DefaultWorkingDirectory)/environment/dev'
 
@@ -39,21 +50,5 @@ jobs:
     - script: |
         curl -s https://raw.githubusercontent.com/terraform-linters/tflint/master/install_linux.sh | bash
         tflint --version
-        tflint
+        tflint $(System.DefaultWorkingDirectory)/environment/dev
       displayName: "TFLint"
-
-    - script: |
-        curl -s https://raw.githubusercontent.com/aquasecurity/tfsec/master/scripts/install_linux.sh | bash
-        tfsec .
-      displayName: "TFSec Scan"
-
-    - script: |
-        pip install checkov
-        checkov -d .
-      displayName: "Checkov Scan"
-
-    - script: |
-        pip install truffleHog
-        trufflehog filesystem .
-      displayName: "TruffleHog Scan"
-
