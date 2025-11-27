@@ -48,8 +48,6 @@ jobs:
   - job: "ScanningTool"
     displayName: "Time to Scan"
     dependsOn: TerraformValidate
-    pool:
-      vmImage: ubuntu-latest
 
     steps:
     - script: |
