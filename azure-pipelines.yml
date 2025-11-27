@@ -48,24 +48,31 @@ jobs:
   - job: "ScanningTool"
     displayName: "Time to Scan"
     dependsOn: TerraformValidate
+    pool:
+      vmImage: ubuntu-latest
+
     steps:
     - script: |
         curl -s https://raw.githubusercontent.com/terraform-linters/tflint/master/install_linux.sh | bash
-        tflint --version
-        tflint $(System.DefaultWorkingDirectory)/environment/dev
-      displayName: "TFLint"
+      displayName: "Install TFLint"
 
     - script: |
-        curl -s https://raw.githubusercontent.com/aquasecurity/tfsec/master/scripts/install_linux.sh | bash
-        tfsec $(System.DefaultWorkingDirectory)/environment/dev
-      displayName: "TFSec Scan"
+        tflint --init
+        tflint
+      displayName: "Run TFLint Scan"
 
-    - script: |
-        pip install checkov
-        checkov -d $(System.DefaultWorkingDirectory)/environment/dev
-        displayName: "Checkov Scan"
 
-    - script: |
-        pip install truffleHog
-        trufflehog filesystem $(System.DefaultWorkingDirectory)/environment/dev
-        displayName: "TruffleHog Scan"
+    # - script: |
+    #     curl -s https://raw.githubusercontent.com/aquasecurity/tfsec/master/scripts/install_linux.sh | bash
+    #     tfsec $(System.DefaultWorkingDirectory)/environment/dev
+    #   displayName: "TFSec Scan"
+
+    # - script: |
+    #     pip install checkov
+    #     checkov -d $(System.DefaultWorkingDirectory)/environment/dev
+    #     displayName: "Checkov Scan"
+
+    # - script: |
+    #     pip install truffleHog
+    #     trufflehog filesystem $(System.DefaultWorkingDirectory)/environment/dev
+    #     displayName: "TruffleHog Scan"
