@@ -50,14 +50,23 @@ jobs:
     dependsOn: TerraformValidate
 
     steps:
-    - script: |
-        curl -s https://raw.githubusercontent.com/terraform-linters/tflint/master/install_linux.sh | bash
-      displayName: 'Install TFLint'
+    - powershell: |
+        Write-Host "Downloading TFLint for Windows..."
+        Invoke-WebRequest -Uri "https://github.com/terraform-linters/tflint/releases/latest/download/tflint_windows_amd64.zip" -OutFile "tflint.zip"
+        
+        Write-Host "Extracting..."
+        Expand-Archive -Path "tflint.zip" -DestinationPath "$(Agent.TempDirectory)\tflint" -Force
 
-    - script: |
+        Write-Host "Adding tflint to PATH..."
+        $env:PATH = "$(Agent.TempDirectory)\tflint;" + $env:PATH
+        Write-Host "TFLint Installed Successfully."
+      displayName: "Install TFLint (Windows)"
+
+    - powershell: |
+        tflint --version
         tflint --init
         tflint
-      displayName: 'Run TFLint'
+      displayName: "Run TFLint"
 
 
 
