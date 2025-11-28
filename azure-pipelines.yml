@@ -52,12 +52,13 @@ jobs:
     steps:
     - script: |
         curl -s https://raw.githubusercontent.com/terraform-linters/tflint/master/install_linux.sh | bash
-      displayName: "Install TFLint"
+      displayName: 'Install TFLint'
 
     - script: |
         tflint --init
         tflint
-      displayName: "Run TFLint Scan"
+      displayName: 'Run TFLint'
+
 
 
     # - script: |
