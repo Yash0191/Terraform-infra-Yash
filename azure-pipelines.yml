@@ -47,7 +47,8 @@ jobs:
 
   - job: "ScanningTool"
     displayName: "Time to Scan"
-
+    dependsOn: TerraformValidate
+  
     steps:
 
     ###########################################################
