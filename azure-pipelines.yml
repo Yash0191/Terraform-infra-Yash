@@ -57,7 +57,7 @@ jobs:
 
     - powershell: |
         Write-Host "Adding local TFLint folder to pipeline PATH..."
-        Write-Host "##vso[task.prependpath]C:\Users\admin\Documents\Tool\tflint_windows_amd64"
+        Write-Host "##vso[task.prependpath]C:/Users/admin/Documents/Tool/tflint_windows_amd64"
       displayName: "Set TFLint PATH"
 
     ###########################################################
@@ -66,11 +66,11 @@ jobs:
 
     - powershell: |
         Write-Host "TFLint version check..."
-        tflint --version
+        & tflint --version
 
         Write-Host "Initializing TFLint..."
-        tflint --init
+        & tflint --init
 
         Write-Host "Running TFLint Scan..."
-        tflint -f compact $(System.DefaultWorkingDirectory)/environment/dev
+        & tflint -f compact $(System.DefaultWorkingDirectory)/environment/dev
       displayName: "Run TFLint"
