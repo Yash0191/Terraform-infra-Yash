@@ -47,40 +47,29 @@ jobs:
 
   - job: "ScanningTool"
     displayName: "Time to Scan"
-    dependsOn: TerraformValidate
 
     steps:
-    - powershell: |
-        Write-Host "Downloading TFLint for Windows..."
-        Invoke-WebRequest -Uri "https://github.com/terraform-linters/tflint/releases/latest/download/tflint_windows_amd64.zip" -OutFile "tflint.zip"
-        
-        Write-Host "Extracting..."
-        Expand-Archive -Path "tflint.zip" -DestinationPath "$(Agent.TempDirectory)\tflint" -Force
 
-        Write-Host "Adding tflint to PATH..."
-        $env:PATH = "$(Agent.TempDirectory)\tflint;" + $env:PATH
-        Write-Host "TFLint Installed Successfully."
-      displayName: "Install TFLint (Windows)"
+    ###########################################################
+    # Set TFLint PATH
+    ###########################################################
 
     - powershell: |
+        Write-Host "Adding local TFLint folder to pipeline PATH..."
+        Write-Host "##vso[task.prependpath]C:\Users\admin\Documents\Tool\tflint_windows_amd64"
+      displayName: "Set TFLint PATH"
+
+    ###########################################################
+    # Run TFLint Scan
+    ###########################################################
+
+    - powershell: |
+        Write-Host "TFLint version check..."
         tflint --version
+
+        Write-Host "Initializing TFLint..."
         tflint --init
-        tflint
+
+        Write-Host "Running TFLint Scan..."
+        tflint -f compact $(System.DefaultWorkingDirectory)/environment/dev
       displayName: "Run TFLint"
-
-
-
-    # - script: |
-    #     curl -s https://raw.githubusercontent.com/aquasecurity/tfsec/master/scripts/install_linux.sh | bash
-    #     tfsec $(System.DefaultWorkingDirectory)/environment/dev
-    #   displayName: "TFSec Scan"
-
-    # - script: |
-    #     pip install checkov
-    #     checkov -d $(System.DefaultWorkingDirectory)/environment/dev
-    #     displayName: "Checkov Scan"
-
-    # - script: |
-    #     pip install truffleHog
-    #     trufflehog filesystem $(System.DefaultWorkingDirectory)/environment/dev
-    #     displayName: "TruffleHog Scan"
