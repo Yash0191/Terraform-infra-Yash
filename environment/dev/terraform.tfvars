@@ -1,41 +1,41 @@
-subscription_id = "9d6d920b-b901-4221-9c6a-c3663af809a6"
+subscription_id = "49c47d3a-ee46-467f-b8ac-06b906f03845"
 
 resource_groups = {
   "rg-1" = {
-    name     = "dhiraj-resource-group1"
+    name     = "yash-resource-group1"
     location = "central india"
   }
   "rg-2" = {
-    name     = "dhiraj-resource-group2"
+    name     = "yash-resource-group2"
     location = "central india"
-    managed_by = "dhiraj"
+    managed_by = "yash"
     tags     = {
       environment = "dev"
-      owner       = "dhiraj"
+      owner       = "yash"
 } }}
 
 storage_accounts = {
   "stg-1" = {
-    name                     = "dhirajstorageaccount9871"
+    name                     = "yashstorageaccount9871"
     account_tier             = "Standard"
-    resource_group_name      = "dhiraj-resource-group1"
+    resource_group_name      = "yash-resource-group1"
     location                 = "central india"
     account_replication_type = "LRS"
 
   }
   "stg-2" = {
-    name                     = "dhirajstorageaccount9872"
+    name                     = "yashstorageaccount9872"
     account_tier             = "Standard"
-    resource_group_name      = "dhiraj-resource-group1"
+    resource_group_name      = "yash-resource-group1"
     location                 = "central india"
     account_replication_type = "LRS"
 
 
   }
   "stg-3" = {
-    name                     = "dhirajstorageaccount9873"
+    name                     = "yashstorageaccount9873"
     account_tier             = "Standard"
-    resource_group_name      = "dhiraj-resource-group2"
+    resource_group_name      = "yash-resource-group2"
     location                 = "central india"
     account_replication_type = "LRS"
   }
@@ -47,7 +47,7 @@ virtual_networks = {
     name                = "main-vnet"
     address_space       = ["10.0.0.0/16"]
     location            = "central india"
-    resource_group_name = "dhiraj-resource-group1"
+    resource_group_name = "yash-resource-group1"
     subnets = {
       subnet1 = {
         name             = "frontend-subnet"
@@ -67,7 +67,7 @@ virtual_networks = {
     name                = "secondary-vnet"
     address_space       = ["10.0.0.0/16"]
     location            = "central india"
-    resource_group_name = "dhiraj-resource-group1"
+    resource_group_name = "yash-resource-group1"
     subnets = {
       subnet1 = {
         name             = "frontend-subnet"
@@ -83,14 +83,14 @@ virtual_networks = {
 
 public_ips = {
   ip1 = {
-    name                = "dhiraj-public-ip1"
-    resource_group_name = "dhiraj-resource-group1"
+    name                = "yash-public-ip1"
+    resource_group_name = "yash-resource-group1"
     location            = "central india"
     allocation_method   = "Static"
   }
   ip2 = {
-    name                = "dhiraj-public-ip2"
-    resource_group_name = "dhiraj-resource-group2"
+    name                = "yash-public-ip2"
+    resource_group_name = "yash-resource-group2"
     location            = "central india"
     allocation_method   = "Static"
   }
@@ -99,24 +99,24 @@ public_ips = {
 
 network_interfaces = {
   nic1 = {
-    name                 = "dhiraj-nic1"
+    name                 = "yash-nic1"
     location             = "central india"
-    resource_group_name  = "dhiraj-resource-group1"
+    resource_group_name  = "yash-resource-group1"
     subnet_name          = "frontend-subnet"
     virtual_network_name = "secondary-vnet"
     ip_configurations = [{
-      name                          = "dhiraj-nic1-ip"
+      name                          = "yash-nic1-ip"
       private_ip_address_allocation = "Dynamic"
     }]
   }
   nic2 = {
-    name                 = "dhiraj-nic2"
+    name                 = "yash-nic2"
     location             = "central india"
-    resource_group_name  = "dhiraj-resource-group1"
+    resource_group_name  = "yash-resource-group1"
     subnet_name          = "frontend-subnet"
     virtual_network_name = "secondary-vnet"
     ip_configurations = [{
-      name                          = "dhiraj-nic2-ip"
+      name                          = "yash-nic2-ip"
       private_ip_address_allocation = "Dynamic"
     }]
   }
@@ -127,14 +127,14 @@ network_interfaces = {
 
 linux_virtual_machines = {
   vm1 = {
-    name                            = "dhiraj-vm1"
-    resource_group_name             = "dhiraj-resource-group1"
+    name                            = "yash-vm1"
+    resource_group_name             = "yash-resource-group1"
     location                        = "central india"
     size                            = "standard_b1s"
-    admin_username                  = "dhirajk234"
+    admin_username                  = "yashk234"
     admin_password                  = "Hanuman@12345"
     disable_password_authentication = false
-    network_interface_name          = "dhiraj-nic1"
+    network_interface_name          = "yash-nic1"
 
     os_disk = {
       caching              = "ReadWrite"
@@ -153,10 +153,10 @@ linux_virtual_machines = {
 
 kubernetes_clusters = {
   cluster1 = {
-    name                = "dhiraj-aks-cluster1"
+    name                = "yash-aks-cluster1"
     location            = "central india"
-    resource_group_name = "dhiraj-resource-group1"
-    dns_prefix          = "dhirajaks1"
+    resource_group_name = "yash-resource-group1"
+    dns_prefix          = "yashaks1"
     identity = {
       type = "SystemAssigned"
     }
@@ -167,10 +167,10 @@ kubernetes_clusters = {
     }]
   }
   cluster2 = {
-    name                = "dhiraj-aks-cluster2"
+    name                = "yash-aks-cluster2"
     location            = "central india"
-    resource_group_name = "dhiraj-resource-group2"
-    dns_prefix          = "dhirajaks2"
+    resource_group_name = "yash-resource-group2"
+    dns_prefix          = "yashaks2"
     identity = {
       type = "SystemAssigned"
     }
@@ -185,8 +185,8 @@ kubernetes_clusters = {
 
 container_registries = {
   acr1 = {
-    name                = "dhirajcontainerregistry1"
-    resource_group_name = "dhiraj-resource-group1"
+    name                = "yashcontainerregistry1"
+    resource_group_name = "yash-resource-group1"
     location            = "central india"
     sku                 = "Premium"
     admin_enabled       = true
@@ -213,8 +213,8 @@ container_registries = {
 
 key_vaults = {
   kv1 = {
-    name                = "dhirajkv9304935"
-    resource_group_name = "dhiraj-resource-group1"
+    name                = "yashkv9304935"
+    resource_group_name = "yash-resource-group1"
     location            = "central india"
     sku_name            = "standard"
     access_policy = [{
@@ -225,8 +225,8 @@ key_vaults = {
   }
 
 kv2 = {
-    name                = "dhirajkv9304936"
-    resource_group_name = "dhiraj-resource-group2"
+    name                = "yashkv9304936"
+    resource_group_name = "yash-resource-group2"
     location            = "central india"
     sku_name            = "standard"
     access_policy = [{
@@ -240,9 +240,9 @@ kv2 = {
 
 bastion_hosts = {
   bastion1 = {
-    name                 = "dhiraj-bastion-host1"
+    name                 = "yash-bastion-host1"
     location             = "central india"
-    resource_group_name  = "dhiraj-resource-group1"
+    resource_group_name  = "yash-resource-group1"
     subnet_name          = "subnet3"
     public_ip_name       = "ip1"
     virtual_network_name = "vnet1"
@@ -251,9 +251,9 @@ bastion_hosts = {
     }
   }
   bastion2 = {
-    name                 = "dhiraj-bastion-host2"
+    name                 = "yash-bastion-host2"
     location             = "central india"
-    resource_group_name  = "dhiraj-resource-group2"
+    resource_group_name  = "yash-resource-group2"
     subnet_name          = "subnet2"
     public_ip_name       = "ip2"
     virtual_network_name = "vnet2"
@@ -266,8 +266,8 @@ bastion_hosts = {
 
 mssql_servers = {
   mssql1 = {
-    name                         = "dhiraj-mssql-server1"
-    resource_group_name          = "dhiraj-resource-group1"
+    name                         = "yash-mssql-server1"
+    resource_group_name          = "yash-resource-group1"
     location                     = "central india"
     version                      = "12.0"
     administrator_login          = "mssqladminuser"
@@ -278,8 +278,8 @@ mssql_servers = {
     }
   }
   mssql2 = {
-    name                         = "dhiraj-mssql-server2"
-    resource_group_name          = "dhiraj-resource-group2"
+    name                         = "yash-mssql-server2"
+    resource_group_name          = "yash-resource-group2"
     location                     = "central india"
     version                      = "12.0"
     administrator_login          = "mssqladminuser"
@@ -294,9 +294,9 @@ mssql_servers = {
 
 mssql_databases = {
   db1 = {
-    name                 = "dhiraj-mssql-database1"
-    server_name          = "dhiraj-mssql-server1"
-    resource_group_name  = "dhiraj-resource-group1"
+    name                 = "yash-mssql-database1"
+    server_name          = "yash-mssql-server1"
+    resource_group_name  = "yash-resource-group1"
     collation            = "SQL_Latin1_General_CP1_CI_AS"
     license_type         = "BasePrice"
     max_size_gb         = 10
@@ -304,9 +304,9 @@ mssql_databases = {
     enclave_type         = "Default"
   }
   db2 = {
-    name                 = "dhiraj-mssql-database2"
-    server_name          = "dhiraj-mssql-server2"
-    resource_group_name  = "dhiraj-resource-group2"
+    name                 = "yash-mssql-database2"
+    server_name          = "yash-mssql-server2"
+    resource_group_name  = "yash-resource-group2"
     collation            = "SQL_Latin1_General_CP1_CI_AS"
     license_type         = "BasePrice"
     max_size_gb         = 20
