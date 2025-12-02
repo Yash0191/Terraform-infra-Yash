@@ -62,10 +62,9 @@ jobs:
       displayName: "Run TFLint"
 
   - job: "TerraformScanning"
-    displayName: "Terraform Scan"
-
+    displayName: "TfSec"
     steps:
     - task: tfsec@1
       inputs:
         version: 'v1.26.0'
-        dir: '''$(System.DefaultWorkingDirectory)/environment/dev'''
+        dir: '''$(System.DefaultWorkingDirectory)/environment/dev'
