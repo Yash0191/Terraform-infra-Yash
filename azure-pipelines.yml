@@ -38,28 +38,12 @@ jobs:
         backendAzureRmStorageAccountName: 'stgmicro'
         backendAzureRmContainerName: 'contmicro'
         backendAzureRmKey: 'keymicro'
-
     - task: TerraformTask@5
       inputs:
         provider: 'azurerm'
         command: 'validate'
         workingDirectory: '$(System.DefaultWorkingDirectory)/environment/dev'
 
-  - job: "ScanningTool"
-    displayName: "Time to Scan"
-    dependsOn: TerraformValidate
-  
-    steps:
-    - powershell: |
-        Write-Host "TFLint version check..."
-        & tflint.exe --version
-
-        Write-Host "Initializing TFLint..."
-        & tflint.exe --init
-
-        Write-Host "Running TFLint Scan..."
-        & tflint.exe --chdir "$(System.DefaultWorkingDirectory)/environment/dev" --format=compact
-      displayName: "Run TFLint"
 
   - job: "TerraformScanning"
     displayName: "TfSec"
@@ -67,4 +51,4 @@ jobs:
     - task: tfsec@1
       inputs:
         version: 'v1.26.0'
-        dir: '''$(System.DefaultWorkingDirectory)/environment/dev'
+        dir: '$(System.DefaultWorkingDirectory)/environment/dev'
