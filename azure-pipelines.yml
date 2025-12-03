@@ -62,24 +62,14 @@ stages:
         customCommand: 'fmt'
         environmentServiceNameAzureRM: 'Naya connection-MicroServices'
 
-- stage: TfsecScan
-  displayName: "Security Scan (tfsec)"
+- stage: SecurityScan
+  displayName: "Security Scan"
   dependsOn: PreCheck
   jobs:
-  - job: Tfsec
-    displayName: "tfsec"
+  - job: TfsecJob
+    displayName: "Run tfsec"
     steps:
-    - task: Bash@3
-      displayName: "Install tfsec"
+    - task: tfsec@1
       inputs:
-        targetType: 'inline'
-        script: |
-          curl -s https://raw.githubusercontent.com/aquasecurity/tfsec/master/scripts/install.sh | bash
-
-    - task: Bash@3
-      displayName: "Run tfsec scan"
-      inputs:
-        targetType: 'inline'
-        script: |
-          tfsec $(System.DefaultWorkingDirectory)/environment/dev
+        version: 'v1.26.0'
 
