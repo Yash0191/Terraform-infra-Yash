@@ -86,6 +86,7 @@ stages:
       inputs:
         targetType: 'inline'
         script: |
-          tflint --init
-          tflint $(System.DefaultWorkingDirectory)/environment/dev
+          tflint --init --chdir "$(System.DefaultWorkingDirectory)/environment/dev"
+          tflint --chdir "$(System.DefaultWorkingDirectory)/environment/dev"
+
 
