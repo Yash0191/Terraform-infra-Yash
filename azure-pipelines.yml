@@ -72,4 +72,17 @@ stages:
     - task: tfsec@1
       inputs:
         version: 'v1.26.0'
+    - task: Bash@3
+      displayName: "Install TFLint"
+      inputs:
+        targetType: 'inline'
+        script: |
+          curl -s https://raw.githubusercontent.com/terraform-linters/tflint/master/install_linux.sh | bash
+    - task: Bash@3
+      displayName: "Run TFLint"
+      inputs:
+        targetType: 'inline'
+        script: |
+          tflint --init
+          tflint $(System.DefaultWorkingDirectory)/environment/dev
 
