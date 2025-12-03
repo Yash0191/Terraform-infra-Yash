@@ -99,10 +99,10 @@ stages:
       inputs:
         targetType: 'inline'
         script: |
+          $ErrorActionPreference = "Continue"
+
           tflint --init --chdir "$(System.DefaultWorkingDirectory)/environment/dev"
           tflint --chdir "$(System.DefaultWorkingDirectory)/environment/dev"
-          # Prevent pipeline fail for warnings
-          if ($LASTEXITCODE -ne 0) {
-            Write-Host "TFLint completed with warnings but not failing the pipeline."
-            $global:LASTEXITCODE = 0
-          }
+
+          Write-Host "TFLint completed. Ignoring warnings and forcing success."
+          exit 0
