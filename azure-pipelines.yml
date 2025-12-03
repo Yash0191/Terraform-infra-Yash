@@ -107,4 +107,33 @@ stages:
           cd $(System.DefaultWorkingDirectory)/environment/dev
           infracost breakdown --path . --format json --out-file infracost.json
 
-      
+- stage: ManualApproval
+  dependsOn: PreCheck
+  displayName: "ManualApproval"
+  jobs:
+    - job: ManualApproval
+      displayName: "ManualApproval"
+      pool: server
+      steps:
+
+      - task: ManualIntervention@8
+        inputs:
+          emailRecipients: 'sharma11yash91@gmail.com'
+
+- stage: TerraformApply
+  dependsOn: ManualApproval
+  pool: MicroAgent
+  displayName: "TerraformApply"
+  jobs:
+    - job: TerraformApply
+      displayName: "Terraform Apply"
+      steps:
+    
+      - task: TerraformTask@5
+        inputs:
+          provider: 'azurerm'
+          command: 'apply'
+          workingDirectory: '$(System.DefaultWorkingDirectory)/environment/dev'
+          environmentServiceNameAzureRM: 'Naya connection-MicroServices'
+
+
