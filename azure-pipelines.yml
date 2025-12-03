@@ -65,12 +65,15 @@ stages:
 
   - job: TfsecJob
     displayName: "Run tfsec"
+    dependsOn: TerraformInit
     steps:
     - task: tfsec@1
       inputs:
         version: 'v1.26.0'
+        dir: '$(System.DefaultWorkingDirectory)/environment/dev'
 
   - job: TfLint
+    dependsOn: TerraformInit
     displayName: "Run TfLint"
     steps:
 
@@ -84,21 +87,15 @@ stages:
           echo "##vso[task.prependpath]$(Build.SourcesDirectory)\tflint"
 
 
-    - task: AzurePowerShell@5
-      inputs:
-        azureSubscription: 'Naya connection-MicroServices'
-        ScriptType: 'InlineScript'
-        Inline: |
-          cd $(System.DefaultWorkingDirectory)/environment/dev
-          tflint
-        errorActionPreference: 'continue'
-        preferredAzurePowerShellVersion: 'LatestVersion'
+
 
 
 
 - stage: CostManagment
   dependsOn: PreCheck
+  pool: MicroAgent
   displayName: "CostManagment"
+  
   jobs:
   - job: InfraCost
     displayName: "InfraCost"
