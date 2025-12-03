@@ -62,10 +62,7 @@ stages:
         customCommand: 'fmt'
         environmentServiceNameAzureRM: 'Naya connection-MicroServices'
 
-- stage: SecurityScan
-  displayName: "Security Scan"
-  dependsOn: PreCheck
-  jobs:
+
   - job: TfsecJob
     displayName: "Run tfsec"
     steps:
@@ -86,6 +83,7 @@ stages:
           Expand-Archive -Path "tflint.zip" -DestinationPath "$(Build.SourcesDirectory)\tflint" -Force
           echo "##vso[task.prependpath]$(Build.SourcesDirectory)\tflint"
 
+
     - task: AzurePowerShell@5
       inputs:
         azureSubscription: 'Naya connection-MicroServices'
@@ -98,11 +96,18 @@ stages:
 
 
 
+- stage: CostManagment
+  dependsOn: PreCheck
+  displayName: "CostManagment"
+  jobs:
+  - job: InfraCost
+    displayName: "InfraCost"
+    steps:
+    - task: PowerShell@2
+      inputs:
+        targetType: 'inline'
+        script: |
+          cd $(System.DefaultWorkingDirectory)/environment/dev
+          infracost breakdown --path . --format json --out-file infracost.json
 
-# - stage: InfraCost
-#   displayName: "InfraCost"
-#   jobs:
-#   - job: InfraCost
-#     displayName: "InfraCost"
-#     steps:
       
