@@ -72,13 +72,16 @@ stages:
     - task: tfsec@1
       inputs:
         version: 'v1.26.0'
-    - task: Bash@3
-      displayName: "Install TFLint"
+    - task: PowerShell@2
+      displayName: "Install TFLint on Windows Agent"
       inputs:
         targetType: 'inline'
         script: |
-          curl -s https://raw.githubusercontent.com/terraform-linters/tflint/master/install_linux.sh | bash
-    - task: Bash@3
+          Invoke-WebRequest -Uri "https://github.com/terraform-linters/tflint/releases/latest/download/tflint_windows_amd64.zip" -OutFile "tflint.zip"
+          Expand-Archive -Path "tflint.zip" -DestinationPath "$(Build.SourcesDirectory)\tflint" -Force
+          echo "##vso[task.prependpath]$(Build.SourcesDirectory)\tflint"
+
+    - task: PowerShell@2
       displayName: "Run TFLint"
       inputs:
         targetType: 'inline'
