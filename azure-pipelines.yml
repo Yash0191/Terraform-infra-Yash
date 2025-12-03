@@ -108,7 +108,7 @@ stages:
           infracost breakdown --path . --format json --out-file infracost.json
 
 - stage: ManualApproval
-  dependsOn: PreCheck
+  dependsOn: CostManagment
   displayName: "ManualApproval"
   jobs:
     - job: ManualApproval
