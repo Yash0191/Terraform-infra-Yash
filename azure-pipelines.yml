@@ -93,16 +93,13 @@ stages:
           tflint --init --chdir "$(System.DefaultWorkingDirectory)/environment/dev"
           tflint --chdir "$(System.DefaultWorkingDirectory)/environment/dev"
 
-
-    - task: PowerShell@2
-      displayName: "Run TFLint"
+    - task: AzurePowerShell@5
       inputs:
-        targetType: 'inline'
-        script: |
-          $ErrorActionPreference = "Continue"
-
-          tflint --init --chdir "$(System.DefaultWorkingDirectory)/environment/dev"
-          tflint --chdir "$(System.DefaultWorkingDirectory)/environment/dev"
-
-          Write-Host "TFLint completed. Ignoring warnings and forcing success."
+        azureSubscription: 'Naya connection-MicroServices'
+        ScriptType: 'InlineScript'
+        Inline: |
+          cd "$(System.DefaultWorkingDirectory)/environment/dev"
+          tflint --init
+          tflint
           exit 0
+          azurePowerShellVersion: 'LatestVersion'          
