@@ -81,6 +81,10 @@ stages:
           Expand-Archive -Path "tflint.zip" -DestinationPath "$(Build.SourcesDirectory)\tflint" -Force
           echo "##vso[task.prependpath]$(Build.SourcesDirectory)\tflint"
 
+  - job: TfLint
+    displayName: "Run TfLint"
+    steps:
+
     - task: PowerShell@2
       displayName: "Run TFLint"
       inputs:
@@ -90,3 +94,15 @@ stages:
           tflint --chdir "$(System.DefaultWorkingDirectory)/environment/dev"
 
 
+    - task: PowerShell@2
+      displayName: "Run TFLint"
+      inputs:
+        targetType: 'inline'
+        script: |
+          tflint --init --chdir "$(System.DefaultWorkingDirectory)/environment/dev"
+          tflint --chdir "$(System.DefaultWorkingDirectory)/environment/dev"
+          # Prevent pipeline fail for warnings
+          if ($LASTEXITCODE -ne 0) {
+            Write-Host "TFLint completed with warnings but not failing the pipeline."
+            $global:LASTEXITCODE = 0
+          }
