@@ -109,18 +109,25 @@ stages:
 
 - stage: ManualApproval
   dependsOn: CostManagment
-  displayName: "ManualApproval"
-  pool : server
+  pool: server
+  displayName: "Manual Approval Stage"
+
   jobs:
-    - job: ManualApproval
-      displayName: "ManualApproval"
-      pool: server
-      steps:
-      - task: ManualIntervention@8
-        inputs:
-          instructions: 'Approval Required'
-          emailRecipients: 'sharma11yash91@gmail.com'
-          onTimeout: 'resume'
+  - deployment: WaitForApproval    # deployment job required
+    displayName: "Waiting for Manual Approval"
+    environment: "Manual-Approval-Env"   # create this environment
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - task: ManualIntervention@8
+            displayName: "Approve to continue"
+            inputs:
+              instructions: "Please approve to continue deployment"
+              emailRecipients: 'sharma11yash91@gmail.com'
+              onTimeout: 'reject'
+              timeoutInMinutes: 1440
+
 
 - stage: TerraformApply
   dependsOn: ManualApproval
