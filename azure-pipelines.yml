@@ -27,6 +27,7 @@ stages:
         backendAzureRmKey: 'keymicro'
 
   - job: TerraformValidate
+    dependsOn: TerraformInit
     displayName: "TerraformValidate"
     steps:
     - task: TerraformInstaller@1
@@ -50,6 +51,7 @@ stages:
         workingDirectory: '$(System.DefaultWorkingDirectory)/environment/dev'
 
   - job: TerraformFormat
+    dependsOn: TerraformInit
     displayName: "TerraformFormat"
     steps:
 
