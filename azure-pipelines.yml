@@ -67,7 +67,7 @@ stages:
 
   - job: TfsecJob
     displayName: "Run tfsec"
-    dependsOn: TerraformInit
+    dependsOn: TerraformFormat
     steps:
     - task: tfsec@1
       inputs:
@@ -75,7 +75,7 @@ stages:
         dir: '$(System.DefaultWorkingDirectory)/environment/dev'
 
   - job: TfLint
-    dependsOn: TerraformInit
+    dependsOn: TfsecJob
     displayName: "Run TfLint"
     steps:
 
@@ -116,11 +116,11 @@ stages:
       displayName: "ManualApproval"
       pool: server
       steps:
-
       - task: ManualIntervention@8
         inputs:
+          instructions: 'Approval Required'
           emailRecipients: 'sharma11yash91@gmail.com'
-          onTimeout: 'reject'
+          onTimeout: 'resume'
 
 - stage: TerraformApply
   dependsOn: ManualApproval
