@@ -89,8 +89,6 @@ stages:
 
 
 
-
-
 - stage: CostManagment
   dependsOn: PreCheck
   pool: MicroAgent
@@ -110,6 +108,7 @@ stages:
 - stage: ManualApproval
   dependsOn: CostManagment
   displayName: "ManualApproval"
+  pool : server
   jobs:
     - job: ManualApproval
       displayName: "ManualApproval"
@@ -119,6 +118,7 @@ stages:
       - task: ManualIntervention@8
         inputs:
           emailRecipients: 'sharma11yash91@gmail.com'
+          onTimeout: 'reject'
 
 - stage: TerraformApply
   dependsOn: ManualApproval
