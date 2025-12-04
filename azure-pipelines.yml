@@ -51,7 +51,7 @@ stages:
         workingDirectory: '$(System.DefaultWorkingDirectory)/environment/dev'
 
   - job: TerraformFormat
-    dependsOn: TerraformInit
+    dependsOn: TerraformValidate
     displayName: "TerraformFormat"
     steps:
 
@@ -110,16 +110,19 @@ stages:
 - stage: ManualApproval
   dependsOn: PreCheck
   displayName: "Manual Approval Stage"
+
   pool: server
+
   jobs:
   - job: ManualApproval
     displayName: "Manual Approval Stage"
     steps:
-          
     - task: ManualValidation@1
       inputs:
         notifyUsers: 'yash.roco121@gmail.com'
-        approvers: 'Yash Sharma'
+        approvers: 'yash.roco121@gmail.com'
+        instructions: 'Please review and approve the deployment.'
+        onTimeout: 'reject'
 
 
 
