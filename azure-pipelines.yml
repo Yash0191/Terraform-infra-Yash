@@ -109,13 +109,13 @@ stages:
 
 - stage: ManualApproval
   dependsOn: CostManagment
-  pool: server
   displayName: "Manual Approval Stage"
 
   jobs:
   - deployment: WaitForApproval    # deployment job required
     displayName: "Waiting for Manual Approval"
     environment: "Manual-Approval-Env"   # create this environment
+    pool: server
     strategy:
       runOnce:
         deploy:
