@@ -119,8 +119,8 @@ stages:
     steps:
     - task: ManualValidation@1
       inputs:
-        notifyUsers: 'yash.roco121@gmail.com'
-        approvers: 'yash.roco121@gmail.com'
+        notifyUsers: 'sharma11yash91@gmail.com'
+        approvers: 'sharma11yash91@gmail.com'
         instructions: 'Please review and approve the deployment.'
         onTimeout: 'reject'
 
