@@ -6,9 +6,9 @@ terraform {
     }
   }
   backend "azurerm" {
-    resource_group_name = "backend-rg"
-    storage_account_name = "pcslbackendforstg2025"
-    container_name = "dhirajbackend"
+    resource_group_name = "rg-backend11"
+    storage_account_name = "stgbackend11"
+    container_name = "bucket"
     key = "dev.tfstate"
     
   }
