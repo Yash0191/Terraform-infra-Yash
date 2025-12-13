@@ -3,167 +3,158 @@ trigger:
 
 pool: MicroAgent
 
-# 🔴 THIS LINE IS MANDATORY
-variables:
-- group: kv-secrets   # <-- yahi se Key Vault secret aata hai
 
-steps:
-- script: |
-    echo "Secret is: $(test-secret)"
-  displayName: "Test secret"
+stages:
 
+- stage: PreCheck
+  displayName: "Terraform Pre-Checks"
+  jobs:
+  - job: TerraformInit
+    displayName: "TerraformInit"
+    steps:
+    - task: TerraformInstaller@1
+      inputs:
+        terraformVersion: 'latest'
 
-# stages:
+    - task: TerraformTask@5
+      inputs:
+        provider: 'azurerm'
+        command: 'init'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/environment/dev'
+        backendServiceArm: 'Naya connection-MicroServices'
+        backendAzureRmResourceGroupName: 'rg-backend11'
+        backendAzureRmStorageAccountName: 'stgbackend11'
+        backendAzureRmContainerName: 'bucket'
+        backendAzureRmKey: 'keymicro'
 
-# - stage: PreCheck
-#   displayName: "Terraform Pre-Checks"
-#   jobs:
-#   - job: TerraformInit
-#     displayName: "TerraformInit"
-#     steps:
-#     - task: TerraformInstaller@1
-#       inputs:
-#         terraformVersion: 'latest'
+  - job: TerraformValidate
+    dependsOn: TerraformInit
+    displayName: "TerraformValidate"
+    steps:
+    - task: TerraformInstaller@1
+      inputs:
+        terraformVersion: 'latest'
 
-#     - task: TerraformTask@5
-#       inputs:
-#         provider: 'azurerm'
-#         command: 'init'
-#         workingDirectory: '$(System.DefaultWorkingDirectory)/environment/dev'
-#         backendServiceArm: 'Naya connection-MicroServices'
-#         backendAzureRmResourceGroupName: 'rg-backend11'
-#         backendAzureRmStorageAccountName: 'stgbackend11'
-#         backendAzureRmContainerName: 'bucket'
-#         backendAzureRmKey: 'keymicro'
+    - task: TerraformTask@5
+      inputs:
+        provider: 'azurerm'
+        command: 'init'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/environment/dev'
+        backendServiceArm: 'Naya connection-MicroServices'
+        backendAzureRmResourceGroupName: 'rg-backend11'
+        backendAzureRmStorageAccountName: 'stgbackend11'
+        backendAzureRmContainerName: 'bucket'
+        backendAzureRmKey: 'keymicro'
+    - task: TerraformTask@5
+      inputs:
+        provider: 'azurerm'
+        command: 'validate'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/environment/dev'
 
-#   - job: TerraformValidate
-#     dependsOn: TerraformInit
-#     displayName: "TerraformValidate"
-#     steps:
-#     - task: TerraformInstaller@1
-#       inputs:
-#         terraformVersion: 'latest'
+  - job: TerraformFormat
+    dependsOn: TerraformValidate
+    displayName: "TerraformFormat"
+    steps:
 
-#     - task: TerraformTask@5
-#       inputs:
-#         provider: 'azurerm'
-#         command: 'init'
-#         workingDirectory: '$(System.DefaultWorkingDirectory)/environment/dev'
-#         backendServiceArm: 'Naya connection-MicroServices'
-#         backendAzureRmResourceGroupName: 'rg-backend11'
-#         backendAzureRmStorageAccountName: 'stgbackend11'
-#         backendAzureRmContainerName: 'bucket'
-#         backendAzureRmKey: 'keymicro'
-#     - task: TerraformTask@5
-#       inputs:
-#         provider: 'azurerm'
-#         command: 'validate'
-#         workingDirectory: '$(System.DefaultWorkingDirectory)/environment/dev'
-
-#   - job: TerraformFormat
-#     dependsOn: TerraformValidate
-#     displayName: "TerraformFormat"
-#     steps:
-
-#     - task: TerraformTask@5
-#       inputs:
-#         provider: 'azurerm'
-#         command: 'custom'
-#         workingDirectory: '$(System.DefaultWorkingDirectory)/environment/dev'
-#         outputTo: 'console'
-#         customCommand: 'fmt'
-#         environmentServiceNameAzureRM: 'Naya connection-MicroServices'
+    - task: TerraformTask@5
+      inputs:
+        provider: 'azurerm'
+        command: 'custom'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/environment/dev'
+        outputTo: 'console'
+        customCommand: 'fmt'
+        environmentServiceNameAzureRM: 'Naya connection-MicroServices'
 
 
-#   - job: TfsecJob
-#     displayName: "Run tfsec"
-#     dependsOn: TerraformFormat
-#     steps:
-#     - task: tfsec@1
-#       inputs:
-#         version: 'v1.26.0'
-#         dir: '$(System.DefaultWorkingDirectory)/environment/dev'
+  - job: TfsecJob
+    displayName: "Run tfsec"
+    dependsOn: TerraformFormat
+    steps:
+    - task: tfsec@1
+      inputs:
+        version: 'v1.26.0'
+        dir: '$(System.DefaultWorkingDirectory)/environment/dev'
 
-#   - job: TfLint
-#     dependsOn: TfsecJob
-#     displayName: "Run TfLint"
-#     steps:
+  - job: TfLint
+    dependsOn: TfsecJob
+    displayName: "Run TfLint"
+    steps:
 
-#     - task: PowerShell@2
-#       displayName: "Install TFLint on Windows Agent"
-#       inputs:
-#         targetType: 'inline'
-#         script: |
-#           Invoke-WebRequest -Uri "https://github.com/terraform-linters/tflint/releases/latest/download/tflint_windows_amd64.zip" -OutFile "tflint.zip"
-#           Expand-Archive -Path "tflint.zip" -DestinationPath "$(Build.SourcesDirectory)\tflint" -Force
-#           echo "##vso[task.prependpath]$(Build.SourcesDirectory)\tflint"
+    - task: PowerShell@2
+      displayName: "Install TFLint on Windows Agent"
+      inputs:
+        targetType: 'inline'
+        script: |
+          Invoke-WebRequest -Uri "https://github.com/terraform-linters/tflint/releases/latest/download/tflint_windows_amd64.zip" -OutFile "tflint.zip"
+          Expand-Archive -Path "tflint.zip" -DestinationPath "$(Build.SourcesDirectory)\tflint" -Force
+          echo "##vso[task.prependpath]$(Build.SourcesDirectory)\tflint"
 
 
 
 
-# - stage: CostManagment
-#   dependsOn: PreCheck
-#   pool: MicroAgent
-#   displayName: "CostManagment"
+- stage: CostManagment
+  dependsOn: PreCheck
+  pool: MicroAgent
+  displayName: "CostManagment"
   
-#   jobs:
-#   - job: InfraCost
-#     displayName: "InfraCost"
-#     steps:
-#     - task: PowerShell@2
-#       inputs:
-#         targetType: 'inline'
-#         script: |
-#           cd $(System.DefaultWorkingDirectory)/environment/dev
-#           infracost breakdown --path . --format json --out-file infracost.json
+  jobs:
+  - job: InfraCost
+    displayName: "InfraCost"
+    steps:
+    - task: PowerShell@2
+      inputs:
+        targetType: 'inline'
+        script: |
+          cd $(System.DefaultWorkingDirectory)/environment/dev
+          infracost breakdown --path . --format json --out-file infracost.json
 
-# - stage: ManualApproval
-#   dependsOn: CostManagment
-#   displayName: "Manual Approval Stage"
+- stage: ManualApproval
+  dependsOn: CostManagment
+  displayName: "Manual Approval Stage"
 
-#   pool: server
+  pool: server
 
-#   jobs:
-#   - job: ManualApproval
-#     displayName: "Manual Approval Stage"
-#     steps:
-#     - task: ManualValidation@1
-#       inputs:
-#         notifyUsers: 'sharma11yash91@gmail.com'
-#         approvers: 'sharma11yash91@gmail.com'
-#         instructions: 'Please review and approve the deployment.'
-#         onTimeout: 'reject'
+  jobs:
+  - job: ManualApproval
+    displayName: "Manual Approval Stage"
+    steps:
+    - task: ManualValidation@1
+      inputs:
+        notifyUsers: 'sharma11yash91@gmail.com'
+        approvers: 'sharma11yash91@gmail.com'
+        instructions: 'Please review and approve the deployment.'
+        onTimeout: 'reject'
 
 
 
-# - stage: TerraformApply
-#   dependsOn: ManualApproval
-#   pool: MicroAgent
-#   displayName: "TerraformApply"
-#   jobs:
-#     - job: TerraformApply
-#       displayName: "Terraform Apply"
-#       steps:
-#       - task: TerraformInstaller@1
-#         inputs:
-#           terraformVersion: 'latest'
+- stage: TerraformApply
+  dependsOn: ManualApproval
+  pool: MicroAgent
+  displayName: "TerraformApply"
+  jobs:
+    - job: TerraformApply
+      displayName: "Terraform Apply"
+      steps:
+      - task: TerraformInstaller@1
+        inputs:
+          terraformVersion: 'latest'
 
-#       - task: TerraformTask@5
-#         inputs:
-#           provider: 'azurerm'
-#           command: 'init'
-#           workingDirectory: '$(System.DefaultWorkingDirectory)/environment/dev'
-#           backendServiceArm: 'Naya connection-MicroServices'
-#           backendAzureRmResourceGroupName: 'Rgmicro'
-#           backendAzureRmStorageAccountName: 'stgmicro'
-#           backendAzureRmContainerName: 'contmicro'
-#           backendAzureRmKey: 'keymicro'
+      - task: TerraformTask@5
+        inputs:
+          provider: 'azurerm'
+          command: 'init'
+          workingDirectory: '$(System.DefaultWorkingDirectory)/environment/dev'
+          backendServiceArm: 'Naya connection-MicroServices'
+          backendAzureRmResourceGroupName: 'Rgmicro'
+          backendAzureRmStorageAccountName: 'stgmicro'
+          backendAzureRmContainerName: 'contmicro'
+          backendAzureRmKey: 'keymicro'
 
-#       - task: TerraformTask@5
-#         inputs:
-#           provider: 'azurerm'
-#           command: 'apply'
-#           workingDirectory: '$(System.DefaultWorkingDirectory)/environment/dev'
-#           environmentServiceNameAzureRM: 'Naya connection-MicroServices'
+      - task: TerraformTask@5
+        inputs:
+          provider: 'azurerm'
+          command: 'apply'
+          workingDirectory: '$(System.DefaultWorkingDirectory)/environment/dev'
+          environmentServiceNameAzureRM: 'Naya connection-MicroServices'
 
 
