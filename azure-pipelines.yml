@@ -3,10 +3,15 @@ trigger:
 
 pool: MicroAgent
 
+# 🔴 THIS LINE IS MANDATORY
+variables:
+- group: kv-secrets   # <-- yahi se Key Vault secret aata hai
+
 steps:
 - script: |
     echo "Secret is: $(test-secret)"
   displayName: "Test secret"
+
 
 # stages:
 
